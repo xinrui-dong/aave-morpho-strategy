@@ -1,0 +1,5 @@
+mode,lookback,interval
+risk_aware,30,14
+rate_only,60,14
+passive_aave,60,1
+passive_morpho,60,1

@@ -1,0 +1,5 @@
+mode,regime,days,net_pnl,shortfall_days
+passive_aave,both pools at least 10k,82,228.82867026406691,0
+passive_morpho,both pools at least 10k,82,103.92908220698835,0
+rate_only,both pools at least 10k,82,227.73198587451722,0
+risk_aware,both pools at least 10k,82,222.7633563398956,0
