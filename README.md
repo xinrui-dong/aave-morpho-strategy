@@ -4,11 +4,11 @@ Dong Xin Rui · Blockchain and Decentralized Finance final project
 
 [Five-page report](report/whitepaper.pdf) · [Data sources](data/README.md)
 
-This is an unlevered allocator for USDC across cash, the Aave V3 Ethereum Core USDC reserve and the Morpho Blue WETH/USDC market with an 86% liquidation LTV. The allocation accounts for deposit-size effects on rates and limits the modeled shortfall on a one-day redemption. Passive Aave, passive Morpho and the rate-only optimizer are comparison rules for the same experiment.
+The strategy splits USDC among cash, the Aave V3 Ethereum Core USDC reserve and the Morpho Blue WETH/USDC market with an 86% liquidation LTV. It accounts for how deposit size changes lending rates and applies a risk budget to the modeled shortfall on a one-day redemption. The backtest compares the rule with passive Aave, passive Morpho and a rate-only optimizer.
 
 ## Reproduce
 
-Tested with Python 3.13, NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2 and the Fractal DeFi commit pinned in the requirements file. Git and internet access are required to install dependencies. Replay and plotting then use the supplied snapshots offline. Building the report also requires XeLaTeX.
+Tested with Python 3.13, NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2 and the Fractal DeFi commit pinned in the requirements file. Installing the dependencies requires Git and an internet connection. After installation, the backtest and figure generation run offline on the included snapshots. Building the report also requires XeLaTeX.
 
 ```bash
 python3.13 -m venv .venv
@@ -35,4 +35,4 @@ The code simulates positions and sends no orders. The optional archive collector
 | liquidation-stress.csv | Conditional supplier losses across ETH shocks and Aave recovery assumptions |
 | gas-recovery-sensitivity.csv | Replays with half, base and double gas costs and three recovery assumptions |
 
-The test compares retained holdings on a NAV basis. Liquidation scenarios apply shocks to borrowers' collateral and allocate any residual loss to suppliers. The allocator itself has no debt. The redemption model measures the amount that can be withdrawn over a one-day liquidity shock.
+The backtest values the positions still held at the end as part of NAV. The liquidation scenarios apply shocks to borrowers' collateral. The unlevered portfolio bears any residual losses as a supplier. The redemption model estimates how much can be withdrawn during a one-day liquidity shock.

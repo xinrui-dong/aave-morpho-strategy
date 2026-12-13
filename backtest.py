@@ -41,7 +41,7 @@ def supply_shape(util):
 
 
 def daily_rates(supply, debt, base_apr, allocation):
-    """Apply the local IRM response to a historical rate anchor."""
+    """Scale observed rates for the utilization implied by the deposit."""
     before = supply_shape(np.clip(debt / supply, 0, 1))
     after = supply_shape(np.clip(debt / (supply + allocation), 0, 1))
     scale = np.divide(after, before, out=np.ones_like(after), where=before > 1e-12)
@@ -97,7 +97,7 @@ class Tape:
 
 
 def executable_targets(current, cash, targets, liquidity, headroom, gas):
-    """Project target dollars to cash- and pool-feasible posttrade positions."""
+    """Clip target positions to pool limits and the cash left after gas."""
     withdraw = np.minimum(np.maximum(current - targets, 0), liquidity)
     withdraw[withdraw < DUST] = 0
     deposit = np.minimum(np.maximum(targets - current, 0), headroom)
@@ -112,7 +112,7 @@ def executable_targets(current, cash, targets, liquidity, headroom, gas):
     deposit[deposit < DUST] = 0
     fee = w_cost + (deposit > 0).sum(axis=1) * gas[1]
     denied = cash + EPS < fee
-    # Gas in ETH is pre-funded, counted in the cash allocation at its USDC value.
+    # Cash includes the USDC value of the ETH set aside for gas.
     withdraw[denied] = 0
     deposit[denied] = 0
     fee[denied] = 0
@@ -130,7 +130,7 @@ def redemption_risk(positions, cash, scenario_cash):
 
 
 class LendingBook(BaseStrategy):
-    """Fractal holds the two lending positions and executes supply/withdraw actions."""
+    """Track two lending positions and execute deposits and withdrawals through Fractal."""
 
     def __init__(self, size, mode, window, interval, recovery, gas_scale):
         self.cash = size

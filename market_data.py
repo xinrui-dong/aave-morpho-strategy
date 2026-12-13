@@ -1,4 +1,4 @@
-"""Align public Ethereum and Morpho inputs on a consecutive UTC clock."""
+"""Align public Ethereum and Morpho observations to a daily UTC series."""
 import json
 from pathlib import Path
 
